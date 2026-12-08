@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>For Pilu: Our Story</title>
+  <meta name="description" content="From our very first call to this December moment, a little interactive story made just for you.">
+  <meta name="theme-color" content="#1e1715">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <a class="skip" href="#deck">Skip to story</a>
+
+  <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <header class="hud" id="hud" hidden>
+    <div class="hud__inner">
+      <nav class="hud__progress" id="progressBar" aria-label="Story chapters"></nav>
+      <div class="hud__bar">
+        <span class="hud__chapter" id="hudChapter" aria-live="polite">Chapter 1 of 11</span>
+        <div class="hud__actions">
+          <button class="icon-btn" id="peekBtn" type="button" aria-pressed="false" aria-label="View full photo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Photo</span>
+          </button>
+          <button class="icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Toggle gentle chimes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+            <span class="icon-btn__text" id="soundLabel">Sound off</span>
+          </button>
+          <div class="music-ctrl" role="group" aria-label="Background music">
+            <button class="icon-btn music-ctrl__play" id="musicToggleBtn" type="button" aria-pressed="false" aria-label="Play music">
+              <svg id="musicPlayIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4"/>
+              </svg>
+              <svg id="musicPauseIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                <rect x="6" y="4" width="4" height="16" rx="1"/>
+                <rect x="14" y="4" width="4" height="16" rx="1"/>
+              </svg>
+              <span id="musicLabel">Music</span>
+            </button>
+            <button class="icon-btn music-ctrl__next" id="musicNextBtn" type="button" aria-label="Next music track" title="Next track">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 4 15 12 5 20 5 4" fill="currentColor" stroke="none"/>
+                <line x1="19" y1="5" x2="19" y2="19"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <audio id="bgMusic" preload="none"></audio>
+
+  <button class="icon-btn tap-hint" id="tapHintBtn" type="button" hidden>
+    <span>Tap photo</span>
+  </button>
+
+  <button class="icon-btn peek-pill" id="unpeekBtn" type="button">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+    <span>Back to story</span>
+  </button>
+
+  <main class="deck" id="deck" tabindex="-1">
+    <!-- Cover Entry -->
+    <section class="slide slide--cover is-active" data-slide="0" aria-label="Welcome">
+      <div class="cover">
+        <h1 class="cover__title">For Pilu, our story to right here</h1>
+        <p class="cover__lead">Eleven chapters of us!</p>
+        <div class="cover__actions">
+          <button class="btn btn--primary" type="button" id="startBtn">
+            <span>Open our story</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 01 -->
+    <section class="slide slide--story" data-slide="1" data-has-image="true" aria-label="Chapter 1: Where it started">
+      <div class="slide__layout">
+        <div class="slide__media">
+          <img class="slide__img" src="./Images/01.png" width="941" height="1672" alt="Two screens late at night, talking over video call across two rooms" fetchpriority="high" decoding="async">
+          <div class="slide__scrim" aria-hidden="true"></div>
+        </div>
+        <div class="slide__sheet">
+          <header class="slide__header">
+            <span class="slide__chapter">Chapter 01</span>
+            <h2 class="slide__title">Where it started</h2>
+          </header>
+          <p class="slide__copy">So… who would’ve thought that one random online conversation would bring us this far.</p>
+          <div class="prompt-box" data-question-id="q1">
+            <p class="prompt-box__q">Be honest, Pilu… after our very first call, what was your first thought?</p>
+            <div class="prompt-box__choices">
+              <button class="choice-btn" type="button" data-reply="Good, because I was secretly hoping you’d say yes to another call.">He’s actually sweet</button>
+              <button class="choice-btn" type="button" data-reply="Haha, and somehow you still kept picking up every single time.">Who talks this much?</button>
+              <button class="choice-btn" type="button" data-reply="Look at the poster on my wall behind me… it knew before we did.">Good things take time</button>
+            </div>
+            <p class="prompt-box__reply" aria-live="polite"></p>
+          </div>
+          <nav class="slide__nav" aria-label="Slide navigation">
+            <button class="nav-btn" type="button" data-action="prev">Back</button>
+            <button class="nav-btn nav-btn--next" type="button" data-action="next">Next chapter</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 02 -->
+    <section class="slide slide--story" data-slide="2" data-has-image="true" aria-label="Chapter 2: The first journey">
+      <div class="slide__layout">
+        <div class="slide__media">
+          <img class="slide__img" src="./Images/02.png" width="941" height="1672" alt="Looking out a sunlit Indian Railways coach S5 window on the first train journey" loading="eager" decoding="async">
+          <div class="slide__scrim" aria-hidden="true"></div>
+        </div>
+        <div class="slide__sheet">
+          <header class="slide__header">
+            <span class="slide__chapter">Chapter 02</span>
+            <h2 class="slide__title">The first journey</h2>
+          </header>
+          <p class="slide__copy">Me travelling all the way just to see you. I don’t think I’ve ever checked my destination so many times.</p>
+          <div class="prompt-box" data-question-id="q2">
+            <p class="prompt-box__q">How many times do you think I checked the map on that train?</p>
+            <div class="prompt-box__choices">
+              <button class="choice-btn" type="button" data-reply="Multiply that by two. Every kilometre felt like a countdown to you.">At least 50 times</button>
+              <button class="choice-btn" type="button" data-reply="Guilty. Coach S5 had never seen anyone that impatient.">Every single station</button>
+              <button class="choice-btn" type="button" data-reply="My heart was racing faster than the train, baccha.">Too nervous to count</button>
+            </div>
+            <p class="prompt-box__reply" aria-live="polite"></p>
+          </div>
+          <nav class="slide__nav" aria-label="Slide navigation">
+            <button class="nav-btn" type="button" data-action="prev">Back</button>
+            <button class="nav-btn nav-btn--next" type="button" data-action="next">Next chapter</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 03 -->
+    <section class="slide slide--story" data-slide="3" data-has-image="true" aria-label="Chapter 3: The night before we met">
+      <div class="slide__layout">
+        <div class="slide__media">
+          <img class="slide__img" src="./Images/03.png" width="941" height="1672" alt="On a video call inside the train while travelling through sunset" loading="eager" decoding="async">
+          <div class="slide__scrim" aria-hidden="true"></div>
+        </div>
+        <div class="slide__sheet">
+          <header class="slide__header">
+            <span class="slide__chapter">Chapter 03</span>
+            <h2 class="slide__title">The night before we met</h2>
+          </header>
+          <p class="slide__copy">Remember this journey? You didn’t sleep the entire night, I was literally unwell, but somehow we were both determined to make it there. And despite everything, we were still on that call until we finally met.</p>
+          <div class="prompt-box" data-question-id="q3">
+            <p class="prompt-box__q">What kept us both awake all night before meeting?</p>
+            <div class="prompt-box__choices">
+              <button class="choice-btn" type="button" data-reply="Neither of us wanted the call to end until we were in the same city.">Pure excitement</button>
+              <button class="choice-btn" type="button" data-reply="Unwell, sleepless, and still refusing to hang up. Peak us.">Endless talking</button>
+            </div>
+            <p class="prompt-box__reply" aria-live="polite"></p>
+          </div>
+          <nav class="slide__nav" aria-label="Slide navigation">
+            <button class="nav-btn" type="button" data-action="prev">Back</button>
+            <button class="nav-btn nav-btn--next" type="button" data-action="next">Next chapter</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 04 -->
+    <section class="slide slide--story" data-slide="4" data-has-image="true" aria-label="Chapter 4: Finally, Nagpur">
+      <div class="slide__layout">
+        <div class="slide__media">
+          <img class="slide__img" src="./Images/04.png" width="941" height="1672" alt="First hug at Nagpur arrivals in golden sunset light" decoding="async">
+          <div class="slide__scrim" aria-hidden="true"></div>
+        </div>
+        <div class="slide__sheet">
+          <header class="slide__header">
+            <span class="slide__chapter">Chapter 04</span>
+            <h2 class="slide__title">Finally, Nagpur</h2>
+          </header>
+          <p class="slide__copy">The girl who normally has a thousand things to say on calls suddenly became so quiet and awkward in front of me. And look at me, trying to break the ice and get you talking. That first hug will always be special to me.</p>
+          <div class="prompt-box" data-question-id="q4">
+            <p class="prompt-box__q">Quick confession about Nagpur… why did you go suddenly quiet?</p>
+            <div class="prompt-box__choices">
+              <button class="choice-btn" type="button" data-reply="And it was the cutest thing ever. Worth every kilometre to Nagpur.">I was shy in person</button>
+              <button class="choice-btn" type="button" data-reply="Sure, Pilu. Your first hug said everything anyway.">I wasn’t that quiet</button>
+              <button class="choice-btn" type="button" data-reply="Mine too. One hug and every bit of travel fatigue disappeared.">That first hug</button>
+            </div>
+            <p class="prompt-box__reply" aria-live="polite"></p>
+          </div>
+          <nav class="slide__nav" aria-label="Slide navigation">
+            <button class="nav-btn" type="button" data-action="prev">Back</button>
+            <button class="nav-btn nav-btn--next" type="button" data-action="next">Next chapter</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 05 -->
+    <section class="slide slide--story" data-slide="5" data-has-image="true" aria-label="Chapter 5: Nashik diaries">
+      <div class="slide__layout">
+        <div class="slide__media">
+          <img class="slide__img" src="./Images/05.png" width="941" height="1672" alt="Sunset drive into Nashik with her resting her head on his shoulder" decoding="async">
+          <div class="slide__scrim" aria-hidden="true"></div>
+        </div>
+        <div class="slide__sheet">
+          <header class="slide__header">
+            <span class="slide__chapter">Chapter 05</span>
+            <h2 class="slide__title">Nashik diaries</h2>
+          </header>
+          <p class="slide__copy">Our little road trip. You, me, random roads and probably me pretending I knew where we were going. Some of my favourite memories are simply us travelling around and spending time together.</p>
+          <div class="prompt-box" data-question-id="q5">
+            <p class="prompt-box__q">On that Nashik drive, did you actually believe I knew the route?</p>
+            <div class="prompt-box__choices">
+              <button class="choice-btn" type="button" data-reply="Okay fair, my confidence was completely fake, and I just wanted longer roads with you.">Not for a second</button>
+              <button class="choice-btn" type="button" data-reply="As long as your head was on my shoulder, every wrong turn was perfect.">Didn’t mind the route</button>
+            </div>
+            <p class="prompt-box__reply" aria-live="polite"></p>
+          </div>
+          <nav class="slide__nav" aria-label="Slide navigation">
+            <button class="nav-btn" type="button" data-action="prev">Back</button>
+            <button class="nav-btn nav-btn--next" type="button" data-action="next">Next chapter</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 06 -->
+    <section class="slide slide--story" data-slide="6" data-has-image="true" aria-label="Chapter 6: Sambhajinagar adventures">
+      <div class="slide__layout">
+        <div class="slide__media">
+          <img class="slide__img" src="./Images/06.png" width="941" height="1672" alt="Riding a scooter through Chh. Sambhajinagar under pink bougainvillea at sunset" decoding="async">
+          <div class="slide__scrim" aria-hidden="true"></div>
+        </div>
+        <div class="slide__sheet">
+          <header class="slide__header">
+            <span class="slide__chapter">Chapter 06</span>
+            <h2 class="slide__title">Sambhajinagar adventures</h2>
+          </header>
+          <p class="slide__copy">Your exams, our schedules and figuring out when we could actually meet. Then you cleared your exam earlier than expected, we sorted the dates, and made this trip happen. Worth all that planning, wasn’t it?</p>
+          <div class="prompt-box" data-question-id="q6">
+            <p class="prompt-box__q">Worth all that schedule-juggling and exam stress?</p>
+            <div class="prompt-box__choices">
+              <button class="choice-btn" type="button" data-reply="The moment your exam cleared early, it felt like the universe signed off on our trip.">Worth the chaos</button>
+              <button class="choice-btn" type="button" data-reply="Golden hour, bougainvillea, and you holding on. I’d plan it a hundred times over.">Best scooter ride</button>
+            </div>
+            <p class="prompt-box__reply" aria-live="polite"></p>
+          </div>
+          <nav class="slide__nav" aria-label="Slide navigation">
+            <button class="nav-btn" type="button" data-action="prev">Back</button>
+            <button class="nav-btn nav-btn--next" type="button" data-action="next">Next chapter</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 07 -->
+    <section class="slide slide--story" data-slide="7" data-has-image="true" aria-label="Chapter 7: The Mumbai chapter">
+      <div class="slide__layout">
+        <div class="slide__media">
+          <img class="slide__img" src="./Images/07.png" width="941" height="1672" alt="Riding the Mumbai local train together with a room hunt checklist on the wall" decoding="async">
+          <div class="slide__scrim" aria-hidden="true"></div>
+        </div>
+        <div class="slide__sheet">
+          <header class="slide__header">
+            <span class="slide__chapter">Chapter 07</span>
+            <h2 class="slide__title">The Mumbai chapter</h2>
+          </header>
+          <p class="slide__copy">Then came the Mumbai plans. Room hunting, local trains, figuring things out and getting a little taste of adulting together. A whole new chapter, and I was happy to be part of it.</p>
+          <div class="prompt-box" data-question-id="q7">
+            <p class="prompt-box__q">What was the best part of Mumbai adulting with me?</p>
+            <div class="prompt-box__choices">
+              <button class="choice-btn" type="button" data-reply="Even rush hour felt easy when you were right beside me.">The local trains</button>
+              <button class="choice-btn" type="button" data-reply="Vile Parle ticked, budget ticked, commute ticked… and you making every chaotic day fun.">The room hunt</button>
+            </div>
+            <p class="prompt-box__reply" aria-live="polite"></p>
+          </div>
+          <nav class="slide__nav" aria-label="Slide navigation">
+            <button class="nav-btn" type="button" data-action="prev">Back</button>
+            <button class="nav-btn nav-btn--next" type="button" data-action="next">Next chapter</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 08 -->
+    <section class="slide slide--story" data-slide="8" data-has-image="true" aria-label="Chapter 8: December, here we are">
+      <div class="slide__layout">
+        <div class="slide__media">
+          <img class="slide__img" src="./Images/08.png" width="941" height="1672" alt="Smiling at the train door on the Mumbai platform at sunset" decoding="async">
+          <div class="slide__scrim" aria-hidden="true"></div>
+        </div>
+        <div class="slide__sheet">
+          <header class="slide__header">
+            <span class="slide__chapter">Chapter 08</span>
+            <h2 class="slide__title">December, here we are</h2>
+          </header>
+          <p class="slide__copy">And now, here we are again. Another train journey, another station, another reunion. Except this time, I’m coming to pick you up at Dadar. Can’t wait to see you, baccha.</p>
+          <div class="prompt-box" data-question-id="q8">
+            <p class="prompt-box__q">Ready for me to pick you up at Dadar?</p>
+            <div class="prompt-box__choices">
+              <button class="choice-btn" type="button" data-reply="I’ll be right there on the platform, waiting for that exact smile.">Counting the minutes</button>
+              <button class="choice-btn" type="button" data-reply="Always. And this December reunion comes with a little surprise too.">Bring your best hug</button>
+            </div>
+            <p class="prompt-box__reply" aria-live="polite"></p>
+          </div>
+          <nav class="slide__nav" aria-label="Slide navigation">
+            <button class="nav-btn" type="button" data-action="prev">Back</button>
+            <button class="nav-btn nav-btn--next" type="button" data-action="next">Next chapter</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 09 -->
+    <section class="slide slide--story" data-slide="9" data-has-image="true" aria-label="Chapter 9: A little something for my girl">
+      <div class="slide__layout">
+        <div class="slide__media">
+          <img class="slide__img" src="./Images/09.png" width="941" height="1672" alt="Smiling surrounded by gifts, a bunny plush, and sunflowers" decoding="async">
+          <div class="slide__scrim" aria-hidden="true"></div>
+        </div>
+        <div class="slide__sheet">
+          <header class="slide__header">
+            <span class="slide__chapter">Chapter 09</span>
+            <h2 class="slide__title">A little something for my girl</h2>
+          </header>
+          <p class="slide__copy">Okay, enough talking. You deserve to be pampered too. Nothing fancy can ever match what you mean to me, but I hope these little surprises make you smile.</p>
+          <div class="prompt-box" data-question-id="q9">
+            <p class="prompt-box__q">Enjoyed opening everything, baccha?</p>
+            <div class="prompt-box__choices">
+              <button class="choice-btn" type="button" data-reply="Seeing you smile like this makes every single detail worth it.">Loved every surprise</button>
+              <button class="choice-btn" type="button" data-reply="Before you get comfortable… pause for one minute. There’s something I want to tell you.">Sunflowers &amp; bunny</button>
+            </div>
+            <p class="prompt-box__reply" aria-live="polite"></p>
+          </div>
+          <nav class="slide__nav" aria-label="Slide navigation">
+            <button class="nav-btn" type="button" data-action="prev">Back</button>
+            <button class="nav-btn nav-btn--next" type="button" data-action="next">Next chapter</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 10 — Black Screen Confession -->
+    <section class="slide slide--letter" data-slide="10" aria-label="Chapter 10: A little something I want to tell you">
+      <div class="letter">
+        <header class="slide__header">
+          <span class="slide__chapter">Chapter 10</span>
+          <h2 class="slide__title">A little something I want to tell you</h2>
+        </header>
+
+        <div class="letter__beats">
+          <div class="letter__beat" data-beat="1">
+            <p class="letter__highlight">Okay, jokes apart… there’s something I’ve wanted to tell you for quite some time.</p>
+            <p>I know I’ve taken a lot of time to express myself and sometimes even to show you how much you mean to me. You’ve asked me to be more open with you, and I know you’ve waited patiently for me to get there.</p>
+          </div>
+
+          <div class="letter__beat" data-beat="2" hidden>
+            <p>The truth is, I’ve had my own share of baggage from the past. There have been things I’ve struggled with, things that made it difficult for me to trust again and let myself be completely vulnerable.</p>
+            <p>I’ve been trying to work through all of that, understand myself better and slowly learn to let love in without being scared of it. And I know you haven’t always had it easy with me either. But you’ve stayed, you’ve been patient, you’ve cared and you’ve continued to make an effort.</p>
+          </div>
+
+          <div class="letter__beat" data-beat="3" hidden>
+            <p>I don’t want you to feel that your efforts go unnoticed. I see them, and I appreciate them more than I probably manage to express. I’m still learning, and I know I won’t become perfect overnight. But I don’t want my past to decide what my future looks like.</p>
+            <p>And I think I’m finally ready to take that next step with you. Not because everything is perfect, but because I want to keep building something beautiful with you.</p>
+            <p>I want more trips, more adventures, more random dates, more laughs, more hugs and all those ordinary little moments that make life special.</p>
+            <p class="letter__highlight">And most importantly, I want to keep choosing you.</p>
+          </div>
+        </div>
+
+        <div class="prompt-box" id="letterGate">
+          <p class="prompt-box__q" id="letterPromptText">Take your time reading this, Pilu.</p>
+          <div class="prompt-box__choices">
+            <button class="btn btn--quiet" type="button" id="letterMoreBtn">Keep reading</button>
+            <button class="btn btn--gold" type="button" id="letterReadyBtn" hidden>I’m ready for your question</button>
+          </div>
+        </div>
+
+        <nav class="slide__nav" aria-label="Slide navigation">
+          <button class="nav-btn" type="button" data-action="prev">Back</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Slide 11 — The Proposal -->
+    <section class="slide slide--story slide--proposal" data-slide="11" data-has-image="true" aria-label="Chapter 11: The proposal">
+      <div class="slide__layout">
+        <div class="slide__media">
+          <img class="slide__img" src="./Images/010.png" width="941" height="1672" alt="Down on one knee holding a burgundy velvet ring box surrounded by gifts and sunflowers" decoding="async">
+          <div class="slide__scrim" aria-hidden="true"></div>
+        </div>
+        <div class="slide__sheet">
+          <header class="slide__header">
+            <span class="slide__chapter">Chapter 11</span>
+            <h2 class="slide__title">So, Pilu…</h2>
+          </header>
+          <p class="slide__copy">After everything we’ve been through, I have just one question for you.</p>
+
+          <div class="prompt-box" id="proposalBox">
+            <p class="prompt-box__q">Will you officially be my girlfriend, baccha?</p>
+            <div class="proposal-actions" id="proposalActions">
+              <button class="btn btn--primary" type="button" id="yesBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span>Yes, I will</span>
+              </button>
+              <button class="btn btn--quiet" type="button" id="teaseBtn">Let me think…</button>
+            </div>
+            <p class="prompt-box__reply" id="proposalReply" aria-live="polite"></p>
+          </div>
+
+          <div class="celebration" id="celebrationCard" aria-live="polite">
+            <h3 class="celebration__title">She said yes</h3>
+            <p class="celebration__copy">Here is to every train ride, every road trip, every ordinary Tuesday, and choosing each other from today on, Pilu.</p>
+            <ul class="keepsake-list" id="keepsakeList"></ul>
+            <div class="proposal-actions">
+              <button class="btn btn--gold" type="button" id="replayBtn">Read our story again</button>
+            </div>
+          </div>
+
+          <nav class="slide__nav" aria-label="Slide navigation">
+            <button class="nav-btn" type="button" data-action="prev">Back</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./scripts/story.js" defer></script>
+</body>
+</html>

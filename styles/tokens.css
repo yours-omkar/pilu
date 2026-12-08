@@ -1,0 +1,76 @@
+/* Hallmark · tokens · custom interactive story · v2.0.0 */
+:root {
+  /* Surfaces — warm candlelit espresso & velvet obsidian (OKLCH, zero pure absolutes) */
+  --color-ground: oklch(14% 0.018 26);
+  --color-ground-deep: oklch(10% 0.014 24);
+  --color-surface: oklch(19% 0.022 26);
+  --color-surface-elevated: oklch(24% 0.026 28);
+  --color-surface-glass: oklch(15% 0.02 25 / 0.78);
+
+  /* Scrims for mobile legibility over 9:16 artwork */
+  --color-scrim-strong: oklch(11% 0.018 24 / 0.95);
+  --color-scrim-mid: oklch(12% 0.018 25 / 0.82);
+  --color-scrim-fade: oklch(14% 0.018 26 / 0.35);
+
+  /* Ink & rules */
+  --color-ink: oklch(95% 0.014 68);
+  --color-ink-soft: oklch(83% 0.016 64);
+  --color-muted: oklch(68% 0.016 58);
+  --color-rule: oklch(95% 0.014 68 / 0.16);
+  --color-rule-strong: oklch(95% 0.014 68 / 0.32);
+
+  /* Accents — velvet burgundy (her sweater & ring box) + warm marigold candlelight */
+  --color-accent: oklch(49% 0.165 18);
+  --color-accent-hover: oklch(55% 0.175 18);
+  --color-accent-ink: oklch(97% 0.01 68);
+  --color-gold: oklch(80% 0.135 72);
+  --color-gold-soft: oklch(80% 0.135 72 / 0.18);
+  --color-gold-ink: oklch(15% 0.02 26);
+  --color-focus: oklch(84% 0.15 72);
+
+  /* Typography */
+  --font-display: "EB Garamond", Georgia, serif;
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+
+  /* Type scale */
+  --text-hero: clamp(2.125rem, 5.2vw, 3.35rem);
+  --text-section: clamp(1.625rem, 3.4vw, 2.375rem);
+  --text-title: clamp(1.1875rem, 2vw, 1.4375rem);
+  --text-lead: clamp(1rem, 1.6vw, 1.15rem);
+  --text-md: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.8125rem;
+
+  /* Spacing scale */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 36px;
+  --space-2xl: 56px;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-card: 18px;
+  --radius-frame: 22px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --dur-micro: 140ms;
+  --dur-short: 240ms;
+  --dur-long: 520ms;
+  --dur-slide: 620ms;
+
+  /* Layout */
+  --container: 1120px;
+  --shadow-frame: 0 24px 56px oklch(6% 0.015 24 / 0.65);
+  --z-base: 1;
+  --z-sheet: 20;
+  --z-hud: 100;
+  --z-modal: 400;
+}
